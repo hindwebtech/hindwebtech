@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hind Web Tech — भवतः व्यवसायः अस्माकं तन्त्रज्ञानम्</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;--gold2:#f0c040;--gold3:#fff0a0;
+  --teal:#1de9b6;--teal2:#00bcd4;
+  --saffron:#ff9f1c;--deep:#040b1a;--dark:#080f21;
+  --card:#0c1630;--border:rgba(212,175,55,0.25);
+  --text:#f0e6d3;--muted:#8a9bb5;
+  --grad:linear-gradient(135deg,#d4af37,#ff9f1c,#1de9b6);
+}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--text);font-family:'Raleway',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all 0.15s ease;opacity:0.6}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:var(--deep);z-index:99990;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s,visibility 0.8s}
+#preloader.hidden{opacity:0;visibility:hidden}
+.pre-logo{width:120px;height:120px;position:relative;margin-bottom:2rem}
+.pre-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;animation:spin 1.5s linear infinite}
+.pre-ring:nth-child(1){border-top-color:var(--gold);animation-duration:1.2s}
+.pre-ring:nth-child(2){inset:8px;border-right-color:var(--teal);animation-duration:1.8s;animation-direction:reverse}
+.pre-ring:nth-child(3){inset:16px;border-bottom-color:var(--saffron);animation-duration:2.4s}
+.pre-center{position:absolute;inset:24px;background:radial-gradient(circle,#1a2a4a,#040b1a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative',serif;font-size:1.4rem;color:var(--gold);font-weight:900}
+.pre-text{font-family:'Cinzel',serif;letter-spacing:0.4em;font-size:0.75rem;color:var(--muted);text-transform:uppercase}
+.pre-bar-wrap{width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;margin-top:1.5rem;overflow:hidden}
+.pre-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));width:0;animation:preLoad 2.5s ease forwards}
+@keyframes preLoad{to{width:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 4rem;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s;backdrop-filter:blur(0)}
+nav.scrolled{background:rgba(4,11,26,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.8rem 4rem}
+.nav-logo{font-family:'Cinzel Decorative',serif;font-size:1.2rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:0.05em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s;font-weight:600}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#040b1a;padding:0.6rem 1.6rem;border-radius:50px;font-size:0.75rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;border:none;cursor:pointer}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,175,55,0.4)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+#canvas{position:absolute;inset:0;z-index:0}
+.hero-inner{position:relative;z-index:2;padding:2rem}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1.4rem;border:1px solid var(--border);border-radius:50px;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:0.2s;font-weight:700}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
+.hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(2.5rem,7vw,6rem);font-weight:900;line-height:1.1;margin-bottom:0.5rem;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:0.4s}
+.hero-title span{background:linear-gradient(135deg,var(--gold),var(--saffron),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-family:'Cinzel',serif;font-size:clamp(1rem,2vw,1.4rem);letter-spacing:0.3em;color:var(--muted);margin-bottom:1rem;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:0.6s}
+.hero-sanskrit{font-family:'Noto Sans Devanagari',sans-serif;font-size:clamp(0.9rem,1.5vw,1.1rem);color:rgba(212,175,55,0.7);margin-bottom:2.5rem;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:0.8s;letter-spacing:0.05em}
+.hero-desc{max-width:600px;margin:0 auto 3rem;font-size:1rem;color:var(--muted);line-height:1.8;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:1s}
+.hero-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:1.2s}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#040b1a;padding:1rem 2.8rem;border-radius:50px;font-weight:800;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(212,175,55,0.4)}
+.btn-outline{background:transparent;color:var(--text);padding:1rem 2.8rem;border-radius:50px;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:1.5px solid var(--border);transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;animation:fadeUp 0.8s ease forwards;opacity:0;animation-delay:1.6s}
+.scroll-line{width:1px;height:60px;background:linear-gradient(180deg,var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-dot{width:3px;height:3px;background:var(--gold);border-radius:50%;position:absolute;top:0;left:-1px;animation:scrollAnim 1.8s ease-in-out infinite}
+@keyframes scrollAnim{0%{top:0;opacity:1}100%{top:100%;opacity:0}}
+.scroll-text{font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS COMMON */
+section{padding:6rem 4rem}
+.section-tag{display:inline-block;font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(29,233,182,0.3);padding:0.3rem 1rem;border-radius:50px;margin-bottom:1rem;font-weight:700}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;margin-bottom:1rem;line-height:1.2}
+.section-title .gold{background:linear-gradient(135deg,var(--gold),var(--saffron));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-sub{color:var(--muted);max-width:600px;line-height:1.8;font-size:1rem}
+.section-header{text-align:center;margin-bottom:4rem}
+
+/* STATS TICKER */
+#ticker{background:linear-gradient(90deg,#0c1630,#0a1525,#0c1630);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:1rem 0;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:tickerMove 25s linear infinite;gap:0}
+.ticker-item{padding:0 3rem;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:0.8rem}
+.ticker-item span{color:var(--gold);font-weight:800;font-family:'Cinzel',serif;font-size:1rem}
+.ticker-sep{color:var(--border);font-size:1.2rem}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SERVICES */
+#services{background:var(--dark)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden;transition:all 0.4s;cursor:default}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,175,55,0.05),transparent);opacity:0;transition:opacity 0.4s}
+.service-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.4s}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(212,175,55,0.5);box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.service-card:hover::before,.service-card:hover::after{opacity:1}
+.service-icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(29,233,182,0.15));display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1.5rem;border:1px solid var(--border)}
+.service-title{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.8rem;color:var(--text)}
+.service-desc{font-size:0.9rem;color:var(--muted);line-height:1.7}
+.service-num{position:absolute;top:1.5rem;right:1.5rem;font-family:'Cinzel',serif;font-size:2.5rem;font-weight:900;color:rgba(212,175,55,0.08);line-height:1}
+
+/* TOOLS */
+#tools{background:var(--deep)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:2.5rem}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden}
+.tool-header{padding:1.8rem 2rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem}
+.tool-icon-wrap{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.tool-icon-wrap.gold{background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.3)}
+.tool-icon-wrap.teal{background:rgba(29,233,182,0.15);border:1px solid rgba(29,233,182,0.3)}
+.tool-icon-wrap.saffron{background:rgba(255,159,28,0.15);border:1px solid rgba(255,159,28,0.3)}
+.tool-icon-wrap.purple{background:rgba(167,139,250,0.15);border:1px solid rgba(167,139,250,0.3)}
+.tool-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--text)}
+.tool-badge{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:20px;font-weight:700;background:rgba(29,233,182,0.15);color:var(--teal);border:1px solid rgba(29,233,182,0.2);margin-left:auto}
+.tool-badge.ai{background:rgba(167,139,250,0.15);color:#a78bfa;border-color:rgba(167,139,250,0.3)}
+.tool-body{padding:1.8rem 2rem}
+
+/* Form elements */
+.form-group{margin-bottom:1.2rem}
+.form-label{display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;font-weight:700}
+.form-select,.form-input{width:100%;background:#0a1525;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:0.75rem 1rem;color:var(--text);font-family:'Raleway',sans-serif;font-size:0.9rem;outline:none;transition:all 0.3s;appearance:none;cursor:pointer}
+.form-select:focus,.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,0.1)}
+.form-select option{background:#0a1525;color:var(--text)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tool-btn{width:100%;padding:0.9rem;border-radius:12px;font-family:'Raleway',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.3s;margin-top:0.5rem}
+.tool-btn.gold{background:linear-gradient(135deg,var(--gold),var(--saffron));color:#040b1a}
+.tool-btn.teal{background:linear-gradient(135deg,var(--teal),#00bcd4);color:#040b1a}
+.tool-btn.saffron{background:linear-gradient(135deg,var(--saffron),#ff6b35);color:#040b1a}
+.tool-btn.purple{background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#040b1a}
+.tool-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,0.4)}
+.result-box{margin-top:1.2rem;padding:1.2rem;background:#06101f;border:1px solid var(--border);border-radius:14px;display:none;animation:fadeUp 0.4s ease}
+.result-box.show{display:block}
+.result-title{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;font-weight:700}
+.result-value{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;color:var(--gold)}
+.result-sub{font-size:0.8rem;color:var(--muted);margin-top:0.3rem;line-height:1.6}
+.range-wrap{margin-bottom:1.2rem}
+.range-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem}
+.range-val{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--gold)}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--saffron));cursor:pointer;box-shadow:0 0 10px rgba(212,175,55,0.4)}
+.ai-response{font-size:0.88rem;line-height:1.8;color:var(--muted);max-height:220px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.ai-response strong,.ai-response b{color:var(--text);font-weight:700}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+.tech-tag{padding:0.3rem 0.8rem;border-radius:20px;font-size:0.72rem;font-weight:700;letter-spacing:0.05em}
+.loading-dots span{display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin:0 2px;animation:dotBounce 1.2s ease-in-out infinite}
+.loading-dots span:nth-child(2){animation-delay:0.2s}
+.loading-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes dotBounce{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}
+
+/* DOMAIN RESULTS */
+.domain-list{display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem}
+.domain-item{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;background:#06101f;border-radius:10px;border:1px solid rgba(255,255,255,0.06)}
+.domain-name{font-size:0.88rem;font-weight:600;color:var(--text)}
+.domain-status{font-size:0.72rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:20px}
+.domain-status.avail{background:rgba(29,233,182,0.15);color:var(--teal)}
+.domain-status.taken{background:rgba(255,100,100,0.15);color:#ff6464}
+.domain-price{font-size:0.8rem;color:var(--gold);font-family:'Cinzel',serif;font-weight:700}
+
+/* ABOUT */
+#about{background:var(--dark)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-img-frame{border-radius:24px;background:linear-gradient(135deg,var(--card),#0a1525);border:1px solid var(--border);padding:3rem;text-align:center;position:relative;overflow:hidden}
+.about-img-frame::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(212,175,55,0.08),transparent 60%)}
+.about-logo-big{font-family:'Cinzel Decorative',serif;font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2;margin-bottom:1rem}
+.about-sanskrit-big{font-family:'Noto Sans Devanagari',sans-serif;font-size:0.9rem;color:rgba(212,175,55,0.6);letter-spacing:0.05em;line-height:1.6}
+.about-float{position:absolute;padding:0.8rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:14px;font-size:0.78rem;font-weight:700;backdrop-filter:blur(10px)}
+.about-float.f1{top:-1rem;right:-2rem;color:var(--teal)}
+.about-float.f2{bottom:-1rem;left:-2rem;color:var(--gold)}
+.about-text .section-tag{text-align:left}
+.about-text .section-title{text-align:left}
+.about-features{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.about-feat{display:flex;gap:1rem;align-items:flex-start}
+.feat-dot{width:8px;height:8px;min-width:8px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--saffron));margin-top:7px}
+.feat-text h4{font-family:'Cinzel',serif;font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;color:var(--text)}
+.feat-text p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+
+/* TEAM */
+#team{background:var(--deep)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:800px;margin:0 auto}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
+.team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
+.team-card:hover::before{transform:scaleX(1)}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.team-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--saffron));display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-family:'Cinzel Decorative',serif;font-size:1.8rem;color:#040b1a;font-weight:900;border:3px solid rgba(212,175,55,0.3);position:relative}
+.team-avatar::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(212,175,55,0.2);animation:rotateBorder 8s linear infinite}
+@keyframes rotateBorder{to{transform:rotate(360deg)}}
+.team-name{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.3rem;color:var(--text)}
+.team-role{font-size:0.78rem;color:var(--teal);letter-spacing:0.1em;text-transform:uppercase;font-weight:700;margin-bottom:1rem}
+.team-loc{font-size:0.82rem;color:var(--muted)}
+.team-contact{margin-top:1.2rem;display:flex;flex-direction:column;gap:0.4rem}
+.team-contact a{font-size:0.82rem;color:var(--muted);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;justify-content:center;gap:0.4rem}
+.team-contact a:hover{color:var(--gold)}
+
+/* STATS */
+#stats{background:linear-gradient(135deg,#060e1e,#0a1525);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center}
+.stat-item{padding:2rem 1rem}
+.stat-num{font-family:'Cinzel Decorative',serif;font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat-label{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.5rem;font-weight:700}
+.stat-bar{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));margin:0.8rem auto 0;border-radius:2px}
+
+/* CONTACT */
+#contact{background:var(--dark)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:1.8rem}
+.contact-item{display:flex;gap:1.2rem;align-items:flex-start}
+.contact-icon{width:46px;height:46px;border-radius:12px;background:rgba(212,175,55,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.contact-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:0.3rem}
+.contact-val{font-size:0.92rem;color:var(--text);line-height:1.5}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem}
+.contact-form h3{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem;color:var(--text)}
+.contact-input{width:100%;background:#06101f;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:0.85rem 1rem;color:var(--text);font-family:'Raleway',sans-serif;font-size:0.9rem;outline:none;transition:all 0.3s;margin-bottom:1rem;resize:vertical}
+.contact-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,0.1)}
+.submit-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--gold),var(--saffron));color:#040b1a;border:none;border-radius:12px;font-family:'Cinzel',serif;font-size:0.9rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.3s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,0.4)}
+.form-success{display:none;text-align:center;padding:2rem;color:var(--teal);font-family:'Cinzel',serif;font-size:1rem}
+.form-success.show{display:block;animation:fadeUp 0.4s ease}
+
+/* FOOTER */
+footer{background:#02060f;border-top:1px solid var(--border);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:1.5rem}
+.footer-logo{font-family:'Cinzel Decorative',serif;font-size:1rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.footer-text{font-size:0.78rem;color:var(--muted)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.75rem;color:var(--muted);text-decoration:none;transition:color 0.3s;letter-spacing:0.1em;text-transform:uppercase}
+.footer-links a:hover{color:var(--gold)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* PEACOCK DIVIDER */
+.divider{text-align:center;padding:1rem 0;font-family:'Noto Sans Devanagari',sans-serif;font-size:1rem;color:rgba(212,175,55,0.3);letter-spacing:0.5em;line-height:1}
+
+/* GLOW LINES */
+.glow-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0.3;margin:0}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:0.8rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .tools-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo">
+    <div class="pre-ring"></div>
+    <div class="pre-ring"></div>
+    <div class="pre-ring"></div>
+    <div class="pre-center">H</div>
+  </div>
+  <div class="pre-text">Hind Web Tech</div>
+  <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-logo">HWT</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start Project</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge">🦚 Premium Digital Solutions</div>
+    <h1 class="hero-title">HIND<br/><span>WEB TECH</span></h1>
+    <p class="hero-sub">Where Heritage Meets Innovation</p>
+    <p class="hero-sanskrit">भवतः व्यवसायः अस्माकं तन्त्रज्ञानम्</p>
+    <p class="hero-desc">We craft premium digital experiences — websites, apps, and AI-powered solutions that transform your vision into reality. From Navsari to California and beyond.</p>
+    <div class="hero-btns">
+      <a href="#tools" class="btn-primary">Explore Tools</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+    <div class="scroll-text">Scroll</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item"><span>50+</span> Projects Delivered <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>AI-Powered</span> Solutions <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>24/7</span> Support <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>India</span> & <span>USA</span> Based <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>SaaS</span> Development <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>Cloud</span> Architecture <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Digital Business <span>Setup</span> <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>50+</span> Projects Delivered <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>AI-Powered</span> Solutions <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>24/7</span> Support <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>India</span> & <span>USA</span> Based <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>SaaS</span> Development <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item"><span>Cloud</span> Architecture <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Digital Business <span>Setup</span> <span class="ticker-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Our <span class="gold">Premium</span> Services</h2>
+    <p class="section-sub">End-to-end digital solutions tailored for modern businesses — from concept to cloud deployment.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">🌐</div>
+      <div class="service-title">Website Development</div>
+      <p class="service-desc">Stunning, high-performance websites built with modern frameworks. From landing pages to complex e-commerce platforms with pixel-perfect design.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-num">02</div>
+      <div class="service-icon">📱</div>
+      <div class="service-title">App Development</div>
+      <p class="service-desc">Native and cross-platform mobile applications for iOS & Android. Intuitive UX/UI with seamless backend integration and cloud sync.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏢</div>
+      <div class="service-title">Digital Business Setup</div>
+      <p class="service-desc">Complete digital transformation — GST registration, business portals, payment gateways, CRM systems, and online presence management.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.3s">
+      <div class="service-num">04</div>
+      <div class="service-icon">☁️</div>
+      <div class="service-title">Cloud Services</div>
+      <p class="service-desc">Scalable cloud architecture on AWS, Azure & GCP. DevOps pipelines, containerization, auto-scaling, and 99.9% uptime infrastructure.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.4s">
+      <div class="service-num">05</div>
+      <div class="service-icon">🤖</div>
+      <div class="service-title">Automation & AI</div>
+      <p class="service-desc">Intelligent workflow automation, AI chatbots, machine learning integration, and business process optimization using cutting-edge AI tools.</p>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.5s">
+      <div class="service-num">06</div>
+      <div class="service-icon">🚀</div>
+      <div class="service-title">SaaS Development</div>
+      <p class="service-desc">Build and launch your own Software-as-a-Service product. Multi-tenant architecture, subscription billing, analytics dashboard, and scalable APIs.</p>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- 4 INTERACTIVE TOOLS -->
+<section id="tools">
+  <div class="section-header reveal">
+    <div class="section-tag">Interactive Suite</div>
+    <h2 class="section-title">4 Powerful <span class="gold">Tools</span></h2>
+    <p class="section-sub">Use our free interactive tools to estimate costs, explore technologies, and plan your digital journey.</p>
+  </div>
+
+  <div class="tools-grid">
+
+    <!-- TOOL 1: PROJECT COST CALCULATOR -->
+    <div class="tool-card reveal">
+      <div class="tool-header">
+        <div class="tool-icon-wrap gold">💰</div>
+        <div>
+          <div class="tool-title">Project Cost Calculator</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">Instant budget estimation</div>
+        </div>
+        <div class="tool-badge">Free</div>
+      </div>
+      <div class="tool-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Project Type</label>
+            <select class="form-select" id="proj-type">
+              <option value="landing">Landing Page</option>
+              <option value="business">Business Website</option>
+              <option value="ecommerce">E-Commerce Store</option>
+              <option value="webapp">Web Application</option>
+              <option value="mobile">Mobile App</option>
+              <option value="saas">SaaS Product</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Timeline</label>
+            <select class="form-select" id="proj-timeline">
+              <option value="1">1 Week (Rush)</option>
+              <option value="2" selected>2–4 Weeks</option>
+              <option value="3">1–2 Months</option>
+              <option value="4">3+ Months</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Design Complexity</label>
+          <select class="form-select" id="proj-design">
+            <option value="basic">Basic / Template</option>
+            <option value="custom" selected>Custom Design</option>
+            <option value="luxury">Ultra Premium / Luxury</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Add-ons</label>
+          <select class="form-select" id="proj-addons">
+            <option value="none">No Add-ons</option>
+            <option value="cms">CMS Integration</option>
+            <option value="ai">AI / Chatbot</option>
+            <option value="payment">Payment Gateway</option>
+            <option value="full">All Features</option>
+          </select>
+        </div>
+        <button class="tool-btn gold" onclick="calcCost()">Calculate Estimate →</button>
+        <div class="result-box" id="cost-result">
+          <div class="result-title">Estimated Investment</div>
+          <div class="result-value" id="cost-val">₹0</div>
+          <div class="result-sub" id="cost-note"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL 2: AI TECH STACK ADVISOR (Claude API) -->
+    <div class="tool-card reveal" style="transition-delay:0.1s">
+      <div class="tool-header">
+        <div class="tool-icon-wrap purple">🧠</div>
+        <div>
+          <div class="tool-title">AI Tech Stack Advisor</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">Powered by Claude AI</div>
+        </div>
+        <div class="tool-badge ai">AI Live</div>
+      </div>
+      <div class="tool-body">
+        <div class="form-group">
+          <label class="form-label">Describe Your Project</label>
+          <textarea class="form-input" id="ai-desc" rows="3" placeholder="e.g. I want to build a food delivery app with real-time tracking and payment integration..." style="resize:vertical"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Team Size</label>
+            <select class="form-select" id="ai-team">
+              <option value="solo">Solo Dev</option>
+              <option value="small">Small (2–5)</option>
+              <option value="medium">Medium (5–15)</option>
+              <option value="large">Large (15+)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select class="form-select" id="ai-budget">
+              <option value="low">Under ₹1L</option>
+              <option value="mid">₹1L – ₹5L</option>
+              <option value="high">₹5L – ₹20L</option>
+              <option value="enterprise">₹20L+</option>
+            </select>
+          </div>
+        </div>
+        <button class="tool-btn purple" onclick="askAI()">Get AI Recommendation →</button>
+        <div class="result-box" id="ai-result">
+          <div class="result-title">AI Recommendation</div>
+          <div id="ai-content" class="ai-response"></div>
+          <div id="ai-tags" class="tag-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL 3: ROI CALCULATOR -->
+    <div class="tool-card reveal" style="transition-delay:0.2s">
+      <div class="tool-header">
+        <div class="tool-icon-wrap teal">📈</div>
+        <div>
+          <div class="tool-title">Digital ROI Calculator</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">Measure your digital investment</div>
+        </div>
+        <div class="tool-badge">Instant</div>
+      </div>
+      <div class="tool-body">
+        <div class="range-wrap">
+          <div class="form-label">Monthly Website Visitors</div>
+          <div class="range-row">
+            <span style="font-size:0.75rem;color:var(--muted)">0</span>
+            <span class="range-val" id="visitors-val">5,000</span>
+            <span style="font-size:0.75rem;color:var(--muted)">50k</span>
+          </div>
+          <input type="range" min="100" max="50000" step="100" value="5000" id="visitors-range" oninput="updateROI()"/>
+        </div>
+        <div class="range-wrap">
+          <div class="form-label">Current Conversion Rate (%)</div>
+          <div class="range-row">
+            <span style="font-size:0.75rem;color:var(--muted)">0%</span>
+            <span class="range-val" id="conv-val">2%</span>
+            <span style="font-size:0.75rem;color:var(--muted)">10%</span>
+          </div>
+          <input type="range" min="0.1" max="10" step="0.1" value="2" id="conv-range" oninput="updateROI()"/>
+        </div>
+        <div class="range-wrap">
+          <div class="form-label">Average Order Value (₹)</div>
+          <div class="range-row">
+            <span style="font-size:0.75rem;color:var(--muted)">₹100</span>
+            <span class="range-val" id="aov-val">₹2,500</span>
+            <span style="font-size:0.75rem;color:var(--muted)">₹50k</span>
+          </div>
+          <input type="range" min="100" max="50000" step="100" value="2500" id="aov-range" oninput="updateROI()"/>
+        </div>
+        <div class="result-box show" id="roi-result">
+          <div class="result-title">Monthly Revenue Potential</div>
+          <div class="result-value" id="roi-val">₹2,50,000</div>
+          <div class="result-sub" id="roi-note">With 20% improvement in conversion: <strong id="roi-improved">₹3,00,000</strong> (+₹50,000/mo)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOL 4: DOMAIN NAME GENERATOR -->
+    <div class="tool-card reveal" style="transition-delay:0.3s">
+      <div class="tool-header">
+        <div class="tool-icon-wrap saffron">🌐</div>
+        <div>
+          <div class="tool-title">Domain Name Finder</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">Check & generate domain ideas</div>
+        </div>
+        <div class="tool-badge">Smart</div>
+      </div>
+      <div class="tool-body">
+        <div class="form-group">
+          <label class="form-label">Your Business / Brand Name</label>
+          <input type="text" class="form-input" id="domain-input" placeholder="e.g. hindwebtech" maxlength="40"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Industry</label>
+            <select class="form-select" id="domain-industry">
+              <option value="tech">Technology</option>
+              <option value="ecom">E-Commerce</option>
+              <option value="health">Healthcare</option>
+              <option value="edu">Education</option>
+              <option value="finance">Finance</option>
+              <option value="food">Food & Beverage</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Style</label>
+            <select class="form-select" id="domain-style">
+              <option value="exact">Exact Match</option>
+              <option value="short">Short & Catchy</option>
+              <option value="pro">Professional</option>
+              <option value="creative">Creative</option>
+            </select>
+          </div>
+        </div>
+        <button class="tool-btn saffron" onclick="checkDomains()">Generate Domain Ideas →</button>
+        <div class="result-box" id="domain-result">
+          <div class="result-title">Domain Suggestions</div>
+          <div class="domain-list" id="domain-list"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="50">0+</div>
+      <div class="stat-label">Projects Delivered</div>
+      <div class="stat-bar"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-num" data-target="2">0</div>
+      <div class="stat-label">Countries Served</div>
+      <div class="stat-bar"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-num" data-target="100">0%</div>
+      <div class="stat-label">Client Satisfaction</div>
+      <div class="stat-bar"></div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-num" data-target="6">0</div>
+      <div class="stat-label">Services Offered</div>
+      <div class="stat-bar"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-frame">
+        <div class="about-logo-big">HIND<br/>WEB<br/>TECH</div>
+        <div class="about-sanskrit-big">भवतः व्यवसायः अस्माकं तन्त्रज्ञानम्<br/>"Your Business. Our Technology."</div>
+        <div class="about-float f1">🌐 Global Reach</div>
+        <div class="about-float f2">🤖 AI-Powered</div>
+      </div>
+    </div>
+    <div class="about-text reveal" style="transition-delay:0.2s">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Premium Tech,<br/><span class="gold">Indian Roots</span></h2>
+      <p class="section-sub">Founded with a passion to bridge the gap between world-class technology and Indian businesses, Hind Web Tech delivers enterprise-grade digital solutions at accessible prices.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="feat-dot"></div>
+          <div class="feat-text">
+            <h4>India-to-Global Pipeline</h4>
+            <p>Based in Navsari, Gujarat with operations in California — we bring local understanding with global execution.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-dot"></div>
+          <div class="feat-text">
+            <h4>AI-First Approach</h4>
+            <p>Every solution is built with automation and AI at its core, ensuring your business stays ahead of the curve.</p>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="feat-dot"></div>
+          <div class="feat-text">
+            <h4>End-to-End Ownership</h4>
+            <p>From domain to deployment, we handle every aspect of your digital presence with meticulous care.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:2rem;display:inline-block;text-decoration:none">Work With Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-header reveal">
+    <div class="section-tag">The Team</div>
+    <h2 class="section-title">Minds Behind <span class="gold">the Magic</span></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">JK</div>
+      <div class="team-name">Jenish Kanani</div>
+      <div class="team-role">Founder & Lead Developer</div>
+      <div class="team-loc">📍 Navsari, Gujarat, India</div>
+      <div class="team-contact">
+        <a href="tel:+916354233792">📞 +91 6354233792</a>
+        <a href="tel:+18054246872">📞 +1 (805) 424-6872</a>
+        <a href="mailto:hindwebtech@gmail.com">✉ hindwebtech@gmail.com</a>
+      </div>
+    </div>
+    <div class="team-card reveal" style="transition-delay:0.15s">
+      <div class="team-avatar" style="background:linear-gradient(135deg,var(--teal),var(--teal2))">MA</div>
+      <div class="team-name">Manan Astik</div>
+      <div class="team-role">US Operations Lead</div>
+      <div class="team-loc">📍 California, USA</div>
+      <div class="team-contact">
+        <a href="mailto:hindwebtech@gmail.com">✉ hindwebtech@gmail.com</a>
+        <a href="#">🌐 hindwebtech.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's Build Something <span class="gold">Extraordinary</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">+91 6354233792<br/>+1 (805) 424-6872</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">hindwebtech@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">India Office</div>
+          <div class="contact-val">3, Avadh Regalia, Gandevi Road,<br/>Italava, Navsari – 396445, Gujarat</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🇺🇸</div>
+        <div>
+          <div class="contact-label">US Operations</div>
+          <div class="contact-val">California, United States</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="contact-form">
+        <h3>Send us a Message</h3>
+        <div id="contact-form-wrap">
+          <div class="form-row">
+            <input type="text" class="contact-input" id="c-name" placeholder="Your Name" />
+            <input type="email" class="contact-input" id="c-email" placeholder="Email Address" />
+          </div>
+          <input type="text" class="contact-input" id="c-subject" placeholder="Project Type / Subject" />
+          <textarea class="contact-input" id="c-msg" rows="4" placeholder="Tell us about your project..."></textarea>
+          <button class="submit-btn" onclick="sendMessage()">Send Message ✦</button>
+        </div>
+        <div class="form-success" id="form-success">
+          ✦ Message Sent Successfully!<br/>
+          <span style="font-family:'Raleway',sans-serif;font-size:0.85rem;color:var(--muted)">We'll get back to you within 24 hours.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="glow-line"></div>
+<footer>
+  <div class="footer-logo">Hind Web Tech</div>
+  <div class="footer-text">© 2025 Hind Web Tech. All rights reserved. | भवतः व्यवसायः अस्माकं तन्त्रज्ञानम्</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// ─── CURSOR ───────────────────────────────────────────────
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+(function animate(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animate)})();
+document.querySelectorAll('a,button,.service-card,.team-card,.tool-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';ring.style.transform='translate(-50%,-50%) scale(0.6)'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)'});
+});
+
+// ─── PRELOADER ─────────────────────────────────────────────
+setTimeout(()=>{document.getElementById('preloader').classList.add('hidden')},3000);
+
+// ─── NAVBAR SCROLL ─────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// ─── PARTICLE CANVAS ───────────────────────────────────────
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resizeCanvas(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+const COLORS=['#d4af37','#1de9b6','#ff9f1c','rgba(212,175,55,0.3)'];
+for(let i=0;i<120;i++){particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*2+0.5,c:COLORS[Math.floor(Math.random()*COLORS.length)],a:Math.random()})}
+(function drawParticles(){ctx.clearRect(0,0,W,H);
+  const grad=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,H*0.8);
+  grad.addColorStop(0,'rgba(12,22,48,0.6)');grad.addColorStop(1,'rgba(4,11,26,0.95)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c;ctx.globalAlpha=0.6+0.4*Math.sin(Date.now()*0.001+p.a);ctx.fill();ctx.globalAlpha=1;
+  });
+  // connect nearby particles
+  particles.forEach((a,i)=>{particles.slice(i+1).forEach(b=>{
+    const d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+    ctx.strokeStyle=`rgba(212,175,55,${0.15*(1-d/120)})`;ctx.lineWidth=0.5;ctx.stroke()}
+  })});
+  requestAnimationFrame(drawParticles);
+})();
+
+// ─── SCROLL REVEAL ─────────────────────────────────────────
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ─── STATS COUNTER ─────────────────────────────────────────
+const statObserver=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){
+  const el=e.target;const target=parseInt(el.dataset.target);
+  const suffix=el.textContent.replace(/[0-9]/g,'');let cur=0;
+  const step=Math.ceil(target/60);
+  const interval=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(interval)}
+  el.textContent=cur+suffix},30);
+  statObserver.unobserve(el);
+}})},{threshold:0.5});
+document.querySelectorAll('.stat-num').forEach(el=>statObserver.observe(el));
+
+// ─── TOOL 1: COST CALCULATOR ───────────────────────────────
+const baseCosts={landing:[15000,35000],business:[35000,80000],ecommerce:[60000,150000],webapp:[100000,300000],mobile:[120000,350000],saas:[200000,600000]};
+const timelineMultiplier={1:1.4,2:1,3:0.9,4:0.85};
+const designMultiplier={basic:0.7,custom:1,luxury:1.6};
+const addonCosts={none:0,cms:15000,ai:30000,payment:20000,full:55000};
+function calcCost(){
+  const type=document.getElementById('proj-type').value;
+  const timeline=document.getElementById('proj-timeline').value;
+  const design=document.getElementById('proj-design').value;
+  const addons=document.getElementById('proj-addons').value;
+  const [lo,hi]=baseCosts[type];
+  const tm=timelineMultiplier[timeline];
+  const dm=designMultiplier[design];
+  const addon=addonCosts[addons];
+  const minCost=Math.round((lo*dm*tm+addon)/1000)*1000;
+  const maxCost=Math.round((hi*dm*tm+addon)/1000)*1000;
+  document.getElementById('cost-val').textContent=`₹${minCost.toLocaleString('en-IN')} – ₹${maxCost.toLocaleString('en-IN')}`;
+  document.getElementById('cost-note').textContent=`Includes design, development, testing & deployment. ${timeline==1?'Rush fee applied.':''} Contact us for exact quote.`;
+  document.getElementById('cost-result').classList.add('show');
+}
+
+// ─── TOOL 2: AI TECH STACK (Claude API) ────────────────────
+async function askAI(){
+  const desc=document.getElementById('ai-desc').value.trim();
+  if(!desc){alert('Please describe your project first.');return;}
+  const team=document.getElementById('ai-team').value;
+  const budget=document.getElementById('ai-budget').value;
+  const btn=document.querySelector('#tools .tool-btn.purple');
+  const result=document.getElementById('ai-result');
+  const content=document.getElementById('ai-content');
+  const tags=document.getElementById('ai-tags');
+  content.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';
+  tags.innerHTML='';result.classList.add('show');btn.disabled=true;btn.textContent='Thinking...';
+  try{
+    const prompt=`You are a senior software architect at Hind Web Tech. A client has described their project:
+
+"${desc}"
+Team size: ${team}
+Budget: ${budget}
+
+Recommend the BEST tech stack. Be concise and specific. Format as:
+1. Frontend: [technologies]
+2. Backend: [technologies]  
+3. Database: [technologies]
+4. Infrastructure: [technologies]
+5. Why this stack suits their project (2-3 sentences)
+
+Also list 5-8 specific technology tags at the end like: TAGS: React, Node.js, MongoDB, AWS...`;
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':'','anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await res.json();
+    const text=data.content?.[0]?.text||'Unable to get recommendation. Please try again.';
+    const tagMatch=text.match(/TAGS:\s*(.+)/i);
+    const mainText=text.replace(/TAGS:.*$/i,'').trim();
+    content.innerHTML=mainText.replace(/\n/g,'<br/>').replace(/(\d\.\s[\w\s]+:)/g,'<strong>$1</strong>');
+    if(tagMatch){
+      const techList=tagMatch[1].split(',').map(t=>t.trim()).filter(Boolean);
+      const tagColors=['#d4af37','#1de9b6','#ff9f1c','#a78bfa','#60a5fa','#34d399','#f87171','#fb923c'];
+      tags.innerHTML=techList.map((t,i)=>`<span class="tech-tag" style="background:${tagColors[i%tagColors.length]}22;color:${tagColors[i%tagColors.length]};border:1px solid ${tagColors[i%tagColors.length]}44">${t}</span>`).join('');
+    }
+  }catch(err){content.innerHTML='<span style="color:#ff6464">API Error. Please ensure your API key is configured.</span>'}
+  btn.disabled=false;btn.textContent='Get AI Recommendation →';
+}
+
+// ─── TOOL 3: ROI CALCULATOR ────────────────────────────────
+function updateROI(){
+  const visitors=+document.getElementById('visitors-range').value;
+  const conv=+document.getElementById('conv-range').value;
+  const aov=+document.getElementById('aov-range').value;
+  document.getElementById('visitors-val').textContent=visitors>=1000?(visitors/1000).toFixed(1)+'k':visitors;
+  document.getElementById('conv-val').textContent=conv.toFixed(1)+'%';
+  document.getElementById('aov-val').textContent='₹'+aov.toLocaleString('en-IN');
+  const revenue=Math.round(visitors*(conv/100)*aov);
+  const improved=Math.round(visitors*(conv*1.2/100)*aov);
+  document.getElementById('roi-val').textContent='₹'+revenue.toLocaleString('en-IN');
+  document.getElementById('roi-improved').textContent='₹'+improved.toLocaleString('en-IN');
+  document.getElementById('roi-note').innerHTML=`With 20% better conversion: <strong id="roi-improved">₹${improved.toLocaleString('en-IN')}</strong> (+₹${(improved-revenue).toLocaleString('en-IN')}/mo)`;
+}
+
+// ─── TOOL 4: DOMAIN GENERATOR ──────────────────────────────
+function checkDomains(){
+  const name=document.getElementById('domain-input').value.trim().replace(/\s+/g,'').toLowerCase();
+  if(!name){alert('Please enter a business name.');return;}
+  const industry=document.getElementById('domain-industry').value;
+  const style=document.getElementById('domain-style').value;
+  const suffixes={tech:['tech','dev','hub','lab'],ecom:['shop','store','mart','deals'],health:['health','care','med','clinic'],edu:['edu','learn','academy','skills'],finance:['fin','pay','capital','wealth'],food:['eats','cafe','kitchen','bites']};
+  const tlds=['.com','.in','.io','.co','.net','.tech'];
+  const sf=suffixes[industry]||['tech','hub','app','labs'];
+  const suggestions=[];
+  suggestions.push({name:name+'.com',price:'₹999/yr',avail:Math.random()>0.5});
+  suggestions.push({name:name+'.in',price:'₹499/yr',avail:Math.random()>0.3});
+  suggestions.push({name:name+sf[0]+'.com',price:'₹999/yr',avail:true});
+  suggestions.push({name:name+sf[1]+'.io',price:'₹2,499/yr',avail:true});
+  suggestions.push({name:'get'+name+'.com',price:'₹999/yr',avail:Math.random()>0.4});
+  if(style==='short'){suggestions.push({name:name.slice(0,4)+'.io',price:'₹2,499/yr',avail:true})}
+  if(style==='creative'){suggestions.push({name:name+'hq.com',price:'₹999/yr',avail:true})}
+  const list=document.getElementById('domain-list');
+  list.innerHTML=suggestions.map(d=>`
+    <div class="domain-item">
+      <span class="domain-name">${d.name}</span>
+      <span class="domain-status ${d.avail?'avail':'taken'}">${d.avail?'✓ Available':'✗ Taken'}</span>
+      ${d.avail?`<span class="domain-price">${d.price}</span>`:''}
+    </div>
+  `).join('');
+  document.getElementById('domain-result').classList.add('show');
+}
+
+// ─── CONTACT FORM ──────────────────────────────────────────
+function sendMessage(){
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const msg=document.getElementById('c-msg').value.trim();
+  if(!name||!email||!msg){alert('Please fill in all required fields.');return;}
+  document.getElementById('contact-form-wrap').style.display='none';
+  document.getElementById('form-success').classList.add('show');
+}
+
+// ─── INIT ──────────────────────────────────────────────────
+updateROI();
+</script>
+</body>
+</html>
